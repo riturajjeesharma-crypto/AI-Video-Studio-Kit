@@ -39,7 +39,7 @@ if (-not (Test-Path "$venvDir\Scripts\python.exe")) {
     python -m venv $venvDir
 }
 & "$venvDir\Scripts\pip.exe" install --upgrade pip
-& "$venvDir\Scripts\pip.exe" install torch torchaudio librosa demucs rembg opencv-python pillow scipy numpy yt-dlp
+& "$venvDir\Scripts\pip.exe" install torch torchaudio librosa demucs rembg opencv-python pillow scipy numpy yt-dlp edge-tts google-generativeai
 
 # 5. Generate Built-in Copyright-Free SFX, Mood BGM & 1080p Overlays
 Write-Host "[5/6] Generating built-in SFX, Mood BGM & 1080p Overlays..." -ForegroundColor Cyan
@@ -61,6 +61,23 @@ foreach ($repo in @(
     }
 }
 
+
+# 5c. Install Node.js (if not present) + Remotion for data-driven video
+Write-Host "[5c] Setting up Node.js + Remotion..." -ForegroundColor Cyan
+if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
+    scoop install nodejs
+}
+npm install -g remotion create-video --silent 2>$null
+Write-Host "     Remotion ready. Use: node toolkit/remotion_wrapper.js --scaffold --name my-video" -ForegroundColor Green
+
+# 5d. Install edge-tts CLI shortcut
+Write-Host "[5d] edge-tts TTS engine ready (via Python venv)." -ForegroundColor Cyan
+
+# 5e. Create stock clips & subtitles folders
+New-Item -ItemType Directory -Force -Path "$InstallDir\stock_clips" | Out-Null
+New-Item -ItemType Directory -Force -Path "$InstallDir\tts_cache"   | Out-Null
+New-Item -ItemType Directory -Force -Path "$InstallDir\subtitles"   | Out-Null
+
 # 6. Check Adobe After Effects 2025 (Optional AE-Bridge)
 $aeExe = "C:\Program Files\Adobe\Adobe After Effects 2025\Support Files\AfterFX.exe"
 if (Test-Path $aeExe) {
@@ -69,4 +86,5 @@ if (Test-Path $aeExe) {
     Write-Host "[6/6] After Effects 2025 not found (MP4/HyperFrames pipeline still works 100%)." -ForegroundColor DarkYellow
 }
 
-Write-Host "`nALL DONE! AI-Video-Studio-Kit installed with zero bloat." -ForegroundColor Green
+Write-Host "`nALL DONE! AI-Video-Studio-Kit installed (Remotion + AutoShort + AE-Bridge + HyperFrames + 41 .ffx Presets)." -ForegroundColor Green
+
