@@ -41,10 +41,25 @@ if (-not (Test-Path "$venvDir\Scripts\python.exe")) {
 & "$venvDir\Scripts\pip.exe" install --upgrade pip
 & "$venvDir\Scripts\pip.exe" install torch torchaudio librosa demucs rembg opencv-python pillow scipy numpy yt-dlp
 
-# 5. Generate Built-in Copyright-Free SFX & Mood BGM Packs
-Write-Host "[5/6] Generating built-in SFX & Mood BGM packs..." -ForegroundColor Cyan
+# 5. Generate Built-in Copyright-Free SFX, Mood BGM & 1080p Overlays
+Write-Host "[5/6] Generating built-in SFX, Mood BGM & 1080p Overlays..." -ForegroundColor Cyan
 & "$venvDir\Scripts\python.exe" "$PSScriptRoot\toolkit\sfx_and_mixer.py"
 & "$venvDir\Scripts\python.exe" "$PSScriptRoot\toolkit\bgm_generator.py"
+& "$venvDir\Scripts\python.exe" "$PSScriptRoot\toolkit\make_overlays.py"
+
+# 5b. Clone Free GitHub After Effects .ffx Preset Packs
+$presetsDir = "$InstallDir\presets"
+New-Item -ItemType Directory -Force -Path $presetsDir | Out-Null
+foreach ($repo in @(
+    "https://github.com/Matoseb/after-effects-goodies.git",
+    "https://github.com/randomaistuff/Flow-State-Pack.git",
+    "https://github.com/mrmwiebe/AE-Scripts-and-Presets.git"
+)) {
+    $rName = [System.IO.Path]::GetFileNameWithoutExtension($repo)
+    if (-not (Test-Path "$presetsDir\$rName")) {
+        git clone --depth 1 $repo "$presetsDir\$rName"
+    }
+}
 
 # 6. Check Adobe After Effects 2025 (Optional AE-Bridge)
 $aeExe = "C:\Program Files\Adobe\Adobe After Effects 2025\Support Files\AfterFX.exe"

@@ -287,6 +287,25 @@ function buildProjectFromSpec(specPath) {
         glowSolid.property("Transform").property("Opacity").setValue(18);
     }
 
+    // 6.5 Video Overlays (Film Grain, Light Leaks, Dust Bokeh — auto-looped)
+    if (spec.overlays && spec.overlays.length > 0) {
+        for (var ov = 0; ov < spec.overlays.length; ov++) {
+            var ovSpec = spec.overlays[ov];
+            var ovItem = importMedia(ovSpec.path, assetFolder);
+            if (ovItem) {
+                try { ovItem.mainSource.loop = 100; } catch (e) {}
+                var ovLayer = comp.layers.add(ovItem);
+                ovLayer.name = ovSpec.name || ("Overlay_" + (ov + 1));
+                ovLayer.startTime = ovSpec.start || 0;
+                ovLayer.inPoint = ovSpec.start || 0;
+                ovLayer.outPoint = ovSpec.end || duration;
+                fitLayerToComp(ovLayer, comp, 1.02);
+                ovLayer.blendingMode = (ovSpec.blend === "overlay") ? BlendingMode.OVERLAY : BlendingMode.SCREEN;
+                ovLayer.property("Transform").property("Opacity").setValue(ovSpec.opacity !== undefined ? ovSpec.opacity : 45);
+            }
+        }
+    }
+
     // 7. Animated Vector Accent Shapes (Trim Paths)
     if (spec.shapes && spec.shapes.length > 0) {
         for (var s = 0; s < spec.shapes.length; s++) {
