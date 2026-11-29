@@ -1,5 +1,6 @@
-// AE-Bridge Core ExtendScript Library for Adobe After Effects 2025
-// Builds editable 3D Parallax, Kinetic Typography, SFX & Audio timelines from JSON spec
+// AE-Bridge v2 Core ExtendScript Library for Adobe After Effects 2025
+// Pro Motion Engine: 2.5D Z-Depth Parallax, Rack-Focus Blur, Light-Burn & Whip-Zoom Transitions,
+// Audio-Reactive Beat Pulses, Vector Trim-Path Shapes, Glow, Drop Shadow, and .ffx Preset Loader.
 
 function applyEasyEase(prop, influence) {
     var inf = influence !== undefined ? influence : 45;
@@ -23,6 +24,22 @@ function fitLayerToComp(layer, comp, extraScale) {
     layer.property("Transform").property("Scale").setValue([s, s, s]);
 }
 
+function tryApplyPreset(layer, presetPath) {
+    if (!presetPath) return;
+    try {
+        var pf = new File(presetPath);
+        if (pf.exists) layer.applyPreset(pf);
+    } catch (e) {}
+}
+
+function addSafeEffect(layer, matchName) {
+    try {
+        return layer.property("Effects").addProperty(matchName);
+    } catch (e) {
+        return null;
+    }
+}
+
 function buildProjectFromSpec(specPath) {
     var f = new File(specPath);
     if (!f.exists) {
@@ -33,12 +50,8 @@ function buildProjectFromSpec(specPath) {
     var raw = f.read();
     f.close();
 
-    // Parse JSON safely in ExtendScript
     var spec = eval("(" + raw + ")");
-
-    app.beginUndoGroup("AE-Bridge Build: " + spec.projectName);
-
-    // Create or clear project
+    app.beginUndoGroup("AE-Bridge v2 Build: " + spec.projectName);
     if (!app.project) app.newProject();
 
     var compW = spec.width || 1920;
@@ -49,7 +62,6 @@ function buildProjectFromSpec(specPath) {
     var comp = app.project.items.addComp(spec.compName || spec.projectName, compW, compH, 1.0, duration, fps);
     comp.motionBlur = true;
 
-    // Import helper
     var assetFolder = app.project.items.addFolder("01_AI_Assets");
     var audioFolder = app.project.items.addFolder("02_Audio_SFX");
 
@@ -62,7 +74,7 @@ function buildProjectFromSpec(specPath) {
         return item;
     }
 
-    // 1. Add Camera + 3D Null Controller (locked geometry for exact 2.5D alignment)
+    // 1. Locked 3D Camera + Null Controller
     var cam = comp.layers.addCamera("Main_3D_Camera", [compW / 2, compH / 2]);
     cam.property("Camera Options").property("Zoom").setValue(1800);
     cam.property("Transform").property("Point of Interest").setValue([compW / 2, compH / 2, 0]);
@@ -73,14 +85,27 @@ function buildProjectFromSpec(specPath) {
     camNull.property("Transform").property("Position").setValue([compW / 2, compH / 2, 0]);
     cam.parent = camNull;
 
-    // 2. Build Scenes
+    // Optional subtle handheld wiggle on Camera Null
+    if (spec.handheldWiggle) {
+        try {
+            camNull.property("Transform").property("Position").expression = "wiggle(1.5, 6);";
+        } catch (e) {}
+    }
+
+    var lightBurnTimes = [];
+    var whipZoomTimes = [];
+
+    // 2. Build Scenes (2.5D Depth, Rack-Focus Blur, Transitions, .ffx Presets)
     if (spec.scenes && spec.scenes.length > 0) {
         for (var i = 0; i < spec.scenes.length; i++) {
             var sc = spec.scenes[i];
             var st = sc.start || 0;
             var en = sc.end || duration;
 
-            // Background Layer (3D pushed back at Z = +300 for balanced parallax)
+            if (sc.transition === "light_burn" && i > 0) lightBurnTimes.push(st);
+            if (sc.transition === "whip_zoom" && i > 0) whipZoomTimes.push(st);
+
+            // Background Layer at Z = +300
             if (sc.bgPath) {
                 var bgItem = importMedia(sc.bgPath, assetFolder);
                 if (bgItem) {
@@ -94,7 +119,17 @@ function buildProjectFromSpec(specPath) {
                     bgLayer.property("Transform").property("Position").setValue([compW / 2, compH / 2, 300]);
                     fitLayerToComp(bgLayer, comp, 1.31);
 
-                    // Crisp 0.2s fade in/out matching foreground
+                    // Optional Rack-Focus / Shallow DOF Blur on BG
+                    if (sc.bgBlur && sc.bgBlur > 0) {
+                        var blurFx = addSafeEffect(bgLayer, "ADBE Gaussian Blur 2");
+                        if (blurFx) {
+                            try {
+                                blurFx.property("Blurriness").setValue(sc.bgBlur);
+                            } catch (e) {}
+                        }
+                    }
+                    if (sc.bgPreset) tryApplyPreset(bgLayer, sc.bgPreset);
+
                     var op = bgLayer.property("Transform").property("Opacity");
                     op.setValueAtTime(st, 0);
                     op.setValueAtTime(Math.min(st + 0.2, en), 100);
@@ -105,7 +140,7 @@ function buildProjectFromSpec(specPath) {
                 }
             }
 
-            // Foreground Cutout Layer (rembg PNG at Z = 0 for balanced 2.5D depth separation!)
+            // Foreground Cutout Layer at Z = 0
             if (sc.fgPath) {
                 var fgItem = importMedia(sc.fgPath, assetFolder);
                 if (fgItem) {
@@ -119,6 +154,18 @@ function buildProjectFromSpec(specPath) {
                     fgLayer.property("Transform").property("Position").setValue([compW / 2, compH / 2, 0]);
                     fitLayerToComp(fgLayer, comp, 1.12);
 
+                    if (sc.fgShadow) {
+                        var ds = addSafeEffect(fgLayer, "ADBE Drop Shadow");
+                        if (ds) {
+                            try {
+                                ds.property("Opacity").setValue(140);
+                                ds.property("Distance").setValue(18);
+                                ds.property("Softness").setValue(35);
+                            } catch (e) {}
+                        }
+                    }
+                    if (sc.fgPreset) tryApplyPreset(fgLayer, sc.fgPreset);
+
                     var fgOp = fgLayer.property("Transform").property("Opacity");
                     fgOp.setValueAtTime(st, 0);
                     fgOp.setValueAtTime(Math.min(st + 0.2, en), 100);
@@ -129,7 +176,7 @@ function buildProjectFromSpec(specPath) {
                 }
             }
 
-            // Camera push-in per scene (1 frame before end so cuts never overwrite/stall)
+            // Camera push-in per scene (1 frame safe boundary)
             var camPos = camNull.property("Transform").property("Position");
             var zStart = sc.camZStart !== undefined ? sc.camZStart : 0;
             var zEnd = sc.camZEnd !== undefined ? sc.camZEnd : -160;
@@ -140,7 +187,7 @@ function buildProjectFromSpec(specPath) {
         applyEasyEase(camNull.property("Transform").property("Position"), 35);
     }
 
-    // 3. Add Audio & SFX tracks
+    // 3. Audio & SFX Tracks
     if (spec.audio && spec.audio.length > 0) {
         for (var a = 0; a < spec.audio.length; a++) {
             var au = spec.audio[a];
@@ -156,7 +203,79 @@ function buildProjectFromSpec(specPath) {
         }
     }
 
-    // 3.5 Add Bottom Dark Scrim + Warm Golden Halation Overlays for readability & film look
+    // 4. Adjustment Layer: Audio-Reactive Beat Pulses + Whip-Zoom Optics Compensation
+    if ((spec.beatPulses && spec.beatPulses.length > 0) || whipZoomTimes.length > 0 || spec.cinematicGlow) {
+        var fxAdj = comp.layers.addSolid([1, 1, 1], "Pro_FX_Adjustment", compW, compH, 1.0, duration);
+        fxAdj.adjustmentLayer = true;
+
+        if (spec.beatPulses && spec.beatPulses.length > 0) {
+            var trFx = addSafeEffect(fxAdj, "ADBE Geometry2"); // Transform effect
+            if (trFx) {
+                try {
+                    var scFx = trFx.property("Scale Height");
+                    var scW = trFx.property("Scale Width");
+                    for (var b = 0; b < spec.beatPulses.length; b++) {
+                        var bt = spec.beatPulses[b];
+                        if (bt >= 0 && bt < duration - 0.2) {
+                            scFx.setValueAtTime(bt, 100);
+                            scFx.setValueAtTime(bt + 0.05, 103.5);
+                            scFx.setValueAtTime(bt + 0.18, 100);
+                            scW.setValueAtTime(bt, 100);
+                            scW.setValueAtTime(bt + 0.05, 103.5);
+                            scW.setValueAtTime(bt + 0.18, 100);
+                        }
+                    }
+                    applyEasyEase(scFx, 40);
+                    applyEasyEase(scW, 40);
+                } catch (e) {}
+            }
+        }
+
+        if (whipZoomTimes.length > 0) {
+            var optFx = addSafeEffect(fxAdj, "ADBE Optics Compensation");
+            if (optFx) {
+                try {
+                    optFx.property("Reverse Lens Distortion").setValue(true);
+                    var fov = optFx.property("Field Of View");
+                    for (var w = 0; w < whipZoomTimes.length; w++) {
+                        var wt = whipZoomTimes[w];
+                        fov.setValueAtTime(Math.max(0, wt - 0.18), 0);
+                        fov.setValueAtTime(wt, 65);
+                        fov.setValueAtTime(Math.min(duration, wt + 0.18), 0);
+                    }
+                    applyEasyEase(fov, 50);
+                } catch (e) {}
+            }
+        }
+
+        if (spec.cinematicGlow) {
+            var glFx = addSafeEffect(fxAdj, "ADBE Glo2");
+            if (glFx) {
+                try {
+                    glFx.property("Glow Threshold").setValue(78);
+                    glFx.property("Glow Radius").setValue(45);
+                    glFx.property("Glow Intensity").setValue(0.45);
+                } catch (e) {}
+            }
+        }
+    }
+
+    // 5. Warm Golden-White Light-Burn Transition Layer (Bharat Style Signature)
+    if (lightBurnTimes.length > 0) {
+        var burnSolid = comp.layers.addSolid([1.0, 0.90, 0.72], "Light_Burn_Transitions", compW, compH, 1.0, duration);
+        burnSolid.blendingMode = BlendingMode.SCREEN;
+        var bOp = burnSolid.property("Transform").property("Opacity");
+        bOp.setValueAtTime(0, 0);
+        for (var lb = 0; lb < lightBurnTimes.length; lb++) {
+            var lt = lightBurnTimes[lb];
+            bOp.setValueAtTime(Math.max(0.01, lt - 0.18), 0);
+            bOp.setValueAtTime(lt, 85);
+            bOp.setValueAtTime(Math.min(duration, lt + 0.22), 0);
+        }
+        applyEasyEase(bOp, 45);
+    }
+
+    // 6. Readability Scrim & Warm Halation Overlays
     if (spec.addScrim) {
         var scrim = comp.layers.addSolid([0.04, 0.02, 0.01], "Text_Readability_Scrim", compW, Math.round(compH * 0.45), 1.0, duration);
         scrim.property("Transform").property("Position").setValue([compW / 2, compH * 0.80]);
@@ -168,7 +287,32 @@ function buildProjectFromSpec(specPath) {
         glowSolid.property("Transform").property("Opacity").setValue(18);
     }
 
-    // 4. Add Animated Subtitles / Killshot Mixed-Font Kinetic Text Layers
+    // 7. Animated Vector Accent Shapes (Trim Paths)
+    if (spec.shapes && spec.shapes.length > 0) {
+        for (var s = 0; s < spec.shapes.length; s++) {
+            var sh = spec.shapes[s];
+            var shapeLayer = comp.layers.addShape();
+            shapeLayer.name = sh.name || ("Accent_Line_" + (s + 1));
+            shapeLayer.inPoint = sh.start || 0;
+            shapeLayer.outPoint = sh.end || duration;
+
+            var contents = shapeLayer.property("Contents");
+            var grp = contents.addProperty("ADBE Vector Group");
+            var rect = grp.property("Contents").addProperty("ADBE Vector Shape - Rect");
+            rect.property("Size").setValue([sh.width || 420, sh.height || 6]);
+            var fill = grp.property("Contents").addProperty("ADBE Vector Graphic - Fill");
+            var fCol = sh.color || [1.0, 0.84, 0.52];
+            fill.property("Color").setValue([fCol[0], fCol[1], fCol[2], 1.0]);
+
+            shapeLayer.property("Transform").property("Position").setValue([sh.x || compW / 2, sh.y || compH * 0.72]);
+            var shSc = shapeLayer.property("Transform").property("Scale");
+            shSc.setValueAtTime(sh.start || 0, [0, 100]);
+            shSc.setValueAtTime(Math.min((sh.start || 0) + 0.35, sh.end || duration), [100, 100]);
+            applyEasyEase(shSc, 50);
+        }
+    }
+
+    // 8. Kinetic Mixed-Font Text Layers + Drop Shadow
     if (spec.captions && spec.captions.length > 0) {
         for (var c = 0; c < spec.captions.length; c++) {
             var cap = spec.captions[c];
@@ -180,8 +324,8 @@ function buildProjectFromSpec(specPath) {
 
             var txtProp = txtLayer.property("Source Text");
             var txtDoc = txtProp.value;
-            txtDoc.font = cap.font || "Poppins-ExtraBold";
-            txtDoc.fontSize = cap.fontSize || 88;
+            txtDoc.font = cap.font || "Arial-BoldMT";
+            txtDoc.fontSize = cap.fontSize || 72;
             if (cap.hollow) {
                 txtDoc.applyFill = false;
                 txtDoc.applyStroke = true;
@@ -200,23 +344,33 @@ function buildProjectFromSpec(specPath) {
             var posY = cap.y !== undefined ? cap.y : (compH * 0.80);
             txtLayer.property("Transform").property("Position").setValue([compW / 2, posY]);
 
-            // Snappy Killshot pop-in scale animation (75% -> 106% -> 100%)
             var scProp = txtLayer.property("Transform").property("Scale");
             scProp.setValueAtTime(cap.start, [75, 75]);
             scProp.setValueAtTime(Math.min(cap.start + 0.12, cap.end), [106, 106]);
             scProp.setValueAtTime(Math.min(cap.start + 0.24, cap.end), [100, 100]);
             applyEasyEase(scProp, 40);
 
-            // Clean opacity fade-in / fade-out
             var tOp = txtLayer.property("Transform").property("Opacity");
             tOp.setValueAtTime(cap.start, 0);
             tOp.setValueAtTime(Math.min(cap.start + 0.08, cap.end), 100);
             tOp.setValueAtTime(Math.max(cap.end - 0.14, cap.start), 100);
             tOp.setValueAtTime(cap.end, 0);
+
+            if (cap.shadow) {
+                var tds = addSafeEffect(txtLayer, "ADBE Drop Shadow");
+                if (tds) {
+                    try {
+                        tds.property("Opacity").setValue(160);
+                        tds.property("Distance").setValue(10);
+                        tds.property("Softness").setValue(24);
+                    } catch (e) {}
+                }
+            }
+            if (cap.preset) tryApplyPreset(txtLayer, cap.preset);
         }
     }
 
-    // 5. Save .aep Project File
+    // 9. Save .aep Project File
     if (spec.outputAep) {
         var outFile = new File(spec.outputAep);
         if (!outFile.parent.exists) outFile.parent.create();

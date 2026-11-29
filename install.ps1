@@ -24,12 +24,13 @@ Write-Host "[2/6] Installing HyperFrames & Lemo-Opuscar skills..." -ForegroundCo
 npx --yes skills add heygen-com/hyperframes -g -y -a antigravity
 npx --yes skills add lemomo-ai/lemo-opuscar -g -y -a antigravity
 
-# 3. Install Custom Learned Editing Style Skills (Killshot + Epic 2.5D Bharat Style)
-Write-Host "[3/6] Installing Custom Style Skills (Killshot & Epic 2.5D)..." -ForegroundColor Cyan
+# 3. Install Custom Learned Editing Style Skills (Killshot, Epic 2.5D, & AE Pro Director)
+Write-Host "[3/6] Installing Custom Style Skills..." -ForegroundColor Cyan
 $skillsRoot = "$env:USERPROFILE\.gemini\config\skills"
-New-Item -ItemType Directory -Force -Path "$skillsRoot\killshot-lyrics-style", "$skillsRoot\epic-25d-storytelling-style" | Out-Null
+New-Item -ItemType Directory -Force -Path "$skillsRoot\killshot-lyrics-style", "$skillsRoot\epic-25d-storytelling-style", "$skillsRoot\ae-pro-director" | Out-Null
 Copy-Item "$PSScriptRoot\skills\killshot-lyrics-style\SKILL.md" "$skillsRoot\killshot-lyrics-style\SKILL.md" -Force
 Copy-Item "$PSScriptRoot\skills\epic-25d-storytelling-style\SKILL.md" "$skillsRoot\epic-25d-storytelling-style\SKILL.md" -Force
+Copy-Item "$PSScriptRoot\skills\ae-pro-director\SKILL.md" "$skillsRoot\ae-pro-director\SKILL.md" -Force
 
 # 4. Create Lightweight Python Venv (video-tools)
 Write-Host "[4/6] Setting up Python video-tools venv..." -ForegroundColor Cyan
