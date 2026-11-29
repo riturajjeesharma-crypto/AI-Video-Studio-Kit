@@ -1,0 +1,11 @@
+video-tools/
+sfx/
+bgm/
+*.mp4
+*.wav
+*.mp3
+*.aep
+*.jpg
+*.png
+__pycache__/
+.cache/
