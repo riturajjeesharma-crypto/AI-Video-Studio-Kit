@@ -18,7 +18,7 @@ One-click setup for **Antigravity AI Video Production**, **HyperFrames**, **Lemo
 
 ## One-Click Install (Windows PowerShell)
 ```powershell
-git clone <your-repo-url>
+git clone https://github.com/riturajjeesharma-crypto/AI-Video-Studio-Kit.git
 cd AI-Video-Studio-Kit
 .\install.ps1
 ```
