@@ -132,11 +132,15 @@ function buildProjectFromSpec(specPath) {
                     if (sc.bgPreset) tryApplyPreset(bgLayer, sc.bgPreset);
 
                     var op = bgLayer.property("Transform").property("Opacity");
-                    op.setValueAtTime(st, 0);
-                    op.setValueAtTime(Math.min(st + 0.2, en), 100);
-                    if (en < duration) {
-                        op.setValueAtTime(Math.max(en - 0.2, st), 100);
-                        op.setValueAtTime(en, 0);
+                    if (sc.hardCut) {
+                        op.setValue(100);
+                    } else {
+                        op.setValueAtTime(st, 0);
+                        op.setValueAtTime(Math.min(st + 0.2, en), 100);
+                        if (en < duration) {
+                            op.setValueAtTime(Math.max(en - 0.2, st), 100);
+                            op.setValueAtTime(en, 0);
+                        }
                     }
                 }
             }
@@ -170,11 +174,15 @@ function buildProjectFromSpec(specPath) {
                     if (sc.fgPreset) tryApplyPreset(fgLayer, sc.fgPreset);
 
                     var fgOp = fgLayer.property("Transform").property("Opacity");
-                    fgOp.setValueAtTime(st, 0);
-                    fgOp.setValueAtTime(Math.min(st + 0.2, en), 100);
-                    if (en < duration) {
-                        fgOp.setValueAtTime(Math.max(en - 0.2, st), 100);
-                        fgOp.setValueAtTime(en, 0);
+                    if (sc.hardCut) {
+                        fgOp.setValue(100);
+                    } else {
+                        fgOp.setValueAtTime(st, 0);
+                        fgOp.setValueAtTime(Math.min(st + 0.2, en), 100);
+                        if (en < duration) {
+                            fgOp.setValueAtTime(Math.max(en - 0.2, st), 100);
+                            fgOp.setValueAtTime(en, 0);
+                        }
                     }
                 }
             }
@@ -218,19 +226,50 @@ function buildProjectFromSpec(specPath) {
                 try {
                     var scFx = trFx.property("Scale Height");
                     var scW = trFx.property("Scale Width");
+                    var pulseAmp = spec.beatPulseScale !== undefined ? spec.beatPulseScale : 103.5;
                     for (var b = 0; b < spec.beatPulses.length; b++) {
                         var bt = spec.beatPulses[b];
                         if (bt >= 0 && bt < duration - 0.2) {
                             scFx.setValueAtTime(bt, 100);
-                            scFx.setValueAtTime(bt + 0.05, 103.5);
-                            scFx.setValueAtTime(bt + 0.18, 100);
+                            scFx.setValueAtTime(bt + 0.04, pulseAmp);
+                            scFx.setValueAtTime(bt + 0.16, 100);
                             scW.setValueAtTime(bt, 100);
-                            scW.setValueAtTime(bt + 0.05, 103.5);
-                            scW.setValueAtTime(bt + 0.18, 100);
+                            scW.setValueAtTime(bt + 0.04, pulseAmp);
+                            scW.setValueAtTime(bt + 0.16, 100);
                         }
                     }
                     applyEasyEase(scFx, 40);
                     applyEasyEase(scW, 40);
+                } catch (e) {}
+            }
+        }
+
+        // Marvel/Sajan Bass-Shake Impacts on heavy drops
+        if (spec.bassShakes && spec.bassShakes.length > 0) {
+            var shFx = addSafeEffect(fxAdj, "ADBE Geometry2");
+            if (shFx) {
+                try {
+                    var posFx = shFx.property("Position");
+                    var rotFx = shFx.property("Rotation");
+                    var cx = compW / 2;
+                    var cy = compH / 2;
+                    for (var bs = 0; bs < spec.bassShakes.length; bs++) {
+                        var stB = spec.bassShakes[bs];
+                        if (stB >= 0 && stB < duration - 0.25) {
+                            posFx.setValueAtTime(stB, [cx, cy]);
+                            posFx.setValueAtTime(stB + 0.03, [cx - 26, cy + 22]);
+                            posFx.setValueAtTime(stB + 0.07, [cx + 22, cy - 18]);
+                            posFx.setValueAtTime(stB + 0.11, [cx - 12, cy + 10]);
+                            posFx.setValueAtTime(stB + 0.16, [cx + 6, cy - 5]);
+                            posFx.setValueAtTime(stB + 0.22, [cx, cy]);
+
+                            rotFx.setValueAtTime(stB, 0);
+                            rotFx.setValueAtTime(stB + 0.03, -1.8);
+                            rotFx.setValueAtTime(stB + 0.08, 1.4);
+                            rotFx.setValueAtTime(stB + 0.14, -0.6);
+                            rotFx.setValueAtTime(stB + 0.22, 0);
+                        }
+                    }
                 } catch (e) {}
             }
         }
@@ -264,7 +303,7 @@ function buildProjectFromSpec(specPath) {
         }
     }
 
-    // 5. Warm Golden-White Light-Burn Transition Layer (Bharat Style Signature)
+    // 5. Warm Golden-White Light-Burn + Hard Impact Flashes (Marvel/Sajan Style)
     if (lightBurnTimes.length > 0) {
         var burnSolid = comp.layers.addSolid([1.0, 0.90, 0.72], "Light_Burn_Transitions", compW, compH, 1.0, duration);
         burnSolid.blendingMode = BlendingMode.SCREEN;
@@ -277,6 +316,19 @@ function buildProjectFromSpec(specPath) {
             bOp.setValueAtTime(Math.min(duration, lt + 0.22), 0);
         }
         applyEasyEase(bOp, 45);
+    }
+
+    if (spec.impactFlashes && spec.impactFlashes.length > 0) {
+        var flashSolid = comp.layers.addSolid([1.0, 0.96, 0.92], "Impact_Flashes", compW, compH, 1.0, duration);
+        flashSolid.blendingMode = BlendingMode.SCREEN;
+        var fOp = flashSolid.property("Transform").property("Opacity");
+        fOp.setValueAtTime(0, 0);
+        for (var fl = 0; fl < spec.impactFlashes.length; fl++) {
+            var ft = spec.impactFlashes[fl];
+            fOp.setValueAtTime(Math.max(0.01, ft - 0.03), 0);
+            fOp.setValueAtTime(ft, 82);
+            fOp.setValueAtTime(Math.min(duration, ft + 0.12), 0);
+        }
     }
 
     // 6. Readability Scrim & Warm Halation Overlays

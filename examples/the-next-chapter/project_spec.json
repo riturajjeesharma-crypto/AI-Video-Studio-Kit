@@ -1,47 +1,41 @@
 {
-  "projectName": "The_Next_Chapter_Final",
-  "compName": "The_Next_Chapter_Final_9x16",
+  "projectName": "The_Next_Chapter_Marvel_Sajan",
+  "compName": "The_Next_Chapter_Marvel_Sajan_9x16",
   "width": 1080,
   "height": 1920,
   "fps": 30,
   "duration": 30.0,
-  "outputAep": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/ae/The_Next_Chapter_Final.aep",
+  "outputAep": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/ae/The_Next_Chapter_Marvel_Sajan.aep",
   "cinematicGlow": true,
-  "glowThreshold": 88,
-  "glowRadius": 36,
-  "glowIntensity": 0.22,
+  "glowThreshold": 84,
+  "glowRadius": 40,
+  "glowIntensity": 0.30,
   "handheldWiggle": true,
+  "beatPulseScale": 108.5,
   "beatPulses": [
-    8.41,
-    9.36,
-    10.31,
-    12.19,
-    13.63,
-    15.02,
-    16.2,
-    17.37,
-    19.45,
-    21.45,
-    21.85,
-    24.0,
-    26.35,
-    28.24
+    8.41, 8.87, 9.36, 9.82, 10.31, 10.77, 11.24, 11.70,
+    12.19, 12.65, 13.14, 13.63, 14.09, 14.56, 15.02, 15.49,
+    15.95, 16.42, 16.90, 17.37, 17.83, 18.32, 18.78, 19.25,
+    19.74, 20.20, 20.69, 21.15, 21.62, 22.11, 22.57, 23.03,
+    23.52, 24.00, 24.94, 25.87, 26.82, 27.77, 28.70
   ],
+  "bassShakes": [12.19, 15.02, 17.37, 19.25, 21.45, 21.85, 23.03, 24.00],
+  "impactFlashes": [8.41, 12.19, 15.02, 17.37, 19.25, 21.45, 21.85, 23.03, 24.00],
   "scenes": [
     {
       "start": 0.0,
-      "end": 3.5,
+      "end": 3.50,
       "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s1_rainy_window.jpg",
       "camZStart": 0,
-      "camZEnd": -160
+      "camZEnd": -180
     },
     {
-      "start": 3.5,
+      "start": 3.50,
       "end": 7.45,
       "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s2_real_bg.jpg",
       "fgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s2_real_silhouette_fg.png",
       "bgBlur": 10,
-      "camZStart": -180,
+      "camZStart": -200,
       "camZEnd": 0,
       "transition": "light_burn"
     },
@@ -50,113 +44,144 @@
       "end": 8.41,
       "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s3_notebook_open.jpg",
       "camZStart": 0,
-      "camZEnd": -90
+      "camZEnd": -140,
+      "hardCut": true
     },
     {
       "start": 8.41,
       "end": 9.36,
       "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s3_pen_paper.jpg",
-      "camZStart": -90,
-      "camZEnd": 0
+      "camZStart": -180,
+      "camZEnd": 0,
+      "hardCut": true
     },
     {
       "start": 9.36,
       "end": 10.31,
       "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s3_sketch_closeup.jpg",
       "camZStart": 0,
-      "camZEnd": -100
+      "camZEnd": -180,
+      "hardCut": true
     },
     {
       "start": 10.31,
       "end": 11.24,
       "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s3_laptop_workspace.jpg",
-      "camZStart": -80,
-      "camZEnd": 0
+      "camZStart": -160,
+      "camZEnd": 0,
+      "hardCut": true
     },
     {
       "start": 11.24,
       "end": 12.19,
       "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s3_page_turn.jpg",
       "camZStart": 0,
-      "camZEnd": -110
+      "camZEnd": -220,
+      "hardCut": true
     },
     {
       "start": 12.19,
-      "end": 13.63,
+      "end": 13.14,
       "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s4_walk_rear.jpg",
       "camZStart": 0,
-      "camZEnd": -120,
-      "transition": "whip_zoom"
+      "camZEnd": -200,
+      "transition": "whip_zoom",
+      "hardCut": true
     },
     {
-      "start": 13.63,
-      "end": 15.02,
+      "start": 13.14,
+      "end": 14.09,
       "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s4_real_watch.jpg",
-      "camZStart": -110,
-      "camZEnd": 0
+      "camZStart": -220,
+      "camZEnd": -40,
+      "hardCut": true
+    },
+    {
+      "start": 14.09,
+      "end": 15.02,
+      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s4_real_stride.jpg",
+      "camZStart": 0,
+      "camZEnd": -240,
+      "hardCut": true
     },
     {
       "start": 15.02,
-      "end": 16.2,
-      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s4_real_stride.jpg",
-      "camZStart": 0,
-      "camZEnd": -140,
-      "transition": "whip_zoom"
+      "end": 16.20,
+      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s4_real_face_moody.jpg",
+      "camZStart": -260,
+      "camZEnd": -40,
+      "transition": "whip_zoom",
+      "hardCut": true
     },
     {
-      "start": 16.2,
+      "start": 16.20,
       "end": 17.37,
-      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s4_real_face_moody.jpg",
-      "camZStart": -100,
-      "camZEnd": -190
+      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s4_real_watch.jpg",
+      "camZStart": -40,
+      "camZEnd": -240,
+      "hardCut": true
     },
     {
       "start": 17.37,
-      "end": 19.45,
+      "end": 19.25,
       "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s5a_kurta_bg.jpg",
       "fgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s5a_kurta_cutout.png",
       "bgBlur": 16,
       "fgShadow": true,
       "camZStart": 0,
-      "camZEnd": -120,
-      "transition": "light_burn"
+      "camZEnd": -220,
+      "transition": "whip_zoom",
+      "hardCut": true
     },
     {
-      "start": 19.45,
-      "end": 21.45,
+      "start": 19.25,
+      "end": 21.15,
       "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s5b_seated_bg.jpg",
       "fgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s5b_seated_cutout.png",
       "bgBlur": 16,
       "fgShadow": true,
-      "camZStart": -120,
-      "camZEnd": -20,
-      "transition": "whip_zoom"
+      "camZStart": -240,
+      "camZEnd": -30,
+      "transition": "whip_zoom",
+      "hardCut": true
     },
     {
-      "start": 21.45,
-      "end": 21.85,
+      "start": 21.15,
+      "end": 21.62,
       "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s5c_stylized.jpg",
-      "camZStart": -20,
-      "camZEnd": -100
+      "camZStart": 0,
+      "camZEnd": -200,
+      "hardCut": true
     },
     {
-      "start": 21.85,
-      "end": 24.0,
+      "start": 21.62,
+      "end": 23.03,
       "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s5_godray_bg.jpg",
       "fgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s5_hero_cutout.png",
       "bgBlur": 8,
       "fgShadow": true,
-      "camZStart": -80,
-      "camZEnd": -210,
-      "transition": "light_burn"
+      "camZStart": -60,
+      "camZEnd": -240,
+      "transition": "light_burn",
+      "hardCut": true
     },
     {
-      "start": 24.0,
-      "end": 30.0,
+      "start": 23.03,
+      "end": 24.00,
+      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s4_real_face_moody.jpg",
+      "camZStart": -220,
+      "camZEnd": -40,
+      "transition": "whip_zoom",
+      "hardCut": true
+    },
+    {
+      "start": 24.00,
+      "end": 30.00,
       "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter-Final/assets/s6_outro_bg.jpg",
       "camZStart": 0,
-      "camZEnd": -140,
-      "transition": "light_burn"
+      "camZEnd": -160,
+      "transition": "light_burn",
+      "hardCut": true
     }
   ],
   "overlays": [
@@ -166,7 +191,7 @@
       "start": 0.0,
       "end": 7.45,
       "blend": "screen",
-      "opacity": 35
+      "opacity": 38
     },
     {
       "name": "Rain_Streaks_Journey",
@@ -174,7 +199,7 @@
       "start": 12.19,
       "end": 17.37,
       "blend": "screen",
-      "opacity": 28
+      "opacity": 30
     },
     {
       "name": "Film_Grain_1080p",
@@ -182,7 +207,7 @@
       "start": 0.0,
       "end": 30.0,
       "blend": "screen",
-      "opacity": 20
+      "opacity": 22
     },
     {
       "name": "Dust_Bokeh_1080p",
@@ -190,22 +215,18 @@
       "start": 17.37,
       "end": 30.0,
       "blend": "screen",
-      "opacity": 30
+      "opacity": 34
     }
   ],
   "shapes": [
     {
-      "start": 24.35,
-      "end": 29.6,
+      "start": 24.15,
+      "end": 29.60,
       "x": 540,
       "y": 995,
       "width": 460,
       "height": 4,
-      "color": [
-        0.95,
-        0.76,
-        0.36
-      ]
+      "color": [0.95, 0.76, 0.36]
     }
   ],
   "audio": [
@@ -216,35 +237,47 @@
       "volumeDb": 0
     },
     {
+      "name": "SFX_Hit_Vision",
+      "path": "E:/AI-Video-Production/sfx/cinematic_hit.wav",
+      "start": 8.41,
+      "volumeDb": -13
+    },
+    {
       "name": "SFX_Whoosh_Journey",
       "path": "E:/AI-Video-Production/sfx/whoosh.wav",
       "start": 12.05,
-      "volumeDb": -14
+      "volumeDb": -12
     },
     {
       "name": "SFX_Hit_Drop",
       "path": "E:/AI-Video-Production/sfx/cinematic_hit.wav",
       "start": 15.02,
-      "volumeDb": -11
+      "volumeDb": -9
     },
     {
       "name": "SFX_Hit_Identity",
       "path": "E:/AI-Video-Production/sfx/cinematic_hit.wav",
       "start": 17.37,
-      "volumeDb": -12
+      "volumeDb": -10
+    },
+    {
+      "name": "SFX_Hit_Peak",
+      "path": "E:/AI-Video-Production/sfx/cinematic_hit.wav",
+      "start": 19.25,
+      "volumeDb": -10
     },
     {
       "name": "SFX_Hit_Outro",
       "path": "E:/AI-Video-Production/sfx/cinematic_hit.wav",
-      "start": 24.0,
-      "volumeDb": -10
+      "start": 24.00,
+      "volumeDb": -8
     }
   ],
   "captions": [
     {
       "text": "Every",
-      "start": 0.9,
-      "end": 3.4,
+      "start": 0.90,
+      "end": 3.40,
       "font": "Georgia-Italic",
       "fontSize": 56,
       "noStroke": true,
@@ -255,7 +288,7 @@
     {
       "text": "ENDING...",
       "start": 1.35,
-      "end": 3.4,
+      "end": 3.40,
       "font": "Impact",
       "fontSize": 88,
       "noStroke": true,
@@ -265,8 +298,8 @@
     },
     {
       "text": "is a",
-      "start": 4.1,
-      "end": 7.2,
+      "start": 4.10,
+      "end": 7.20,
       "font": "Georgia-Italic",
       "fontSize": 46,
       "noStroke": true,
@@ -277,14 +310,10 @@
     {
       "text": "NEW",
       "start": 4.45,
-      "end": 7.2,
+      "end": 7.20,
       "font": "Impact",
       "fontSize": 96,
-      "color": [
-        0.88,
-        0.12,
-        0.12
-      ],
+      "color": [0.88, 0.12, 0.12],
       "noStroke": true,
       "x": 510,
       "y": 1365,
@@ -292,8 +321,8 @@
     },
     {
       "text": "BEGINNING.",
-      "start": 4.9,
-      "end": 7.2,
+      "start": 4.90,
+      "end": 7.20,
       "font": "Georgia-Bold",
       "fontSize": 56,
       "hollow": true,
@@ -305,14 +334,10 @@
     {
       "text": "01",
       "start": 8.41,
-      "end": 9.3,
+      "end": 9.30,
       "font": "Impact",
       "fontSize": 210,
-      "color": [
-        0.82,
-        0.1,
-        0.1
-      ],
+      "color": [0.82, 0.10, 0.10],
       "opacity": 60,
       "noStroke": true,
       "y": 1370
@@ -320,7 +345,7 @@
     {
       "text": "DREAMS.",
       "start": 8.41,
-      "end": 9.3,
+      "end": 9.30,
       "font": "Georgia-Bold",
       "fontSize": 68,
       "noStroke": true,
@@ -333,11 +358,7 @@
       "end": 10.25,
       "font": "Impact",
       "fontSize": 210,
-      "color": [
-        0.82,
-        0.1,
-        0.1
-      ],
+      "color": [0.82, 0.10, 0.10],
       "opacity": 60,
       "noStroke": true,
       "y": 1370
@@ -355,14 +376,10 @@
     {
       "text": "03",
       "start": 10.31,
-      "end": 12.1,
+      "end": 12.10,
       "font": "Impact",
       "fontSize": 210,
-      "color": [
-        0.82,
-        0.1,
-        0.1
-      ],
+      "color": [0.82, 0.10, 0.10],
       "opacity": 60,
       "noStroke": true,
       "y": 1370
@@ -370,7 +387,7 @@
     {
       "text": "AMBITION.",
       "start": 10.31,
-      "end": 12.1,
+      "end": 12.10,
       "font": "Impact",
       "fontSize": 78,
       "tracking": 120,
@@ -379,69 +396,45 @@
       "shadow": true
     },
     {
-      "text": "Still",
-      "start": 12.25,
-      "end": 13.6,
-      "font": "Georgia-Italic",
-      "fontSize": 52,
-      "noStroke": true,
-      "x": 380,
-      "y": 1390,
-      "shadow": true
-    },
-    {
-      "text": "LEARNING.",
-      "start": 12.5,
-      "end": 13.6,
+      "text": "STILL LEARNING.",
+      "start": 12.19,
+      "end": 13.10,
       "font": "Impact",
-      "fontSize": 76,
+      "fontSize": 72,
       "noStroke": true,
-      "x": 580,
-      "y": 1465,
+      "y": 1440,
       "shadow": true
     },
     {
       "text": "GRIND",
-      "start": 13.63,
-      "end": 15.0,
+      "start": 13.14,
+      "end": 14.05,
       "font": "Impact",
       "fontSize": 180,
-      "color": [
-        0.88,
-        0.12,
-        0.12
-      ],
+      "color": [0.90, 0.12, 0.12],
       "noStroke": true,
       "y": 1420,
       "shadow": true
     },
     {
       "text": "STILL",
-      "start": 15.02,
-      "end": 16.18,
+      "start": 14.09,
+      "end": 15.00,
       "font": "Impact",
       "fontSize": 66,
-      "color": [
-        0.9,
-        0.14,
-        0.14
-      ],
+      "color": [0.90, 0.14, 0.14],
       "tracking": 320,
       "noStroke": true,
       "y": 1460,
       "shadow": true
     },
     {
-      "text": "GROWING",
-      "start": 16.2,
-      "end": 17.35,
+      "text": "GROWING.",
+      "start": 15.02,
+      "end": 16.18,
       "font": "Impact",
-      "fontSize": 145,
-      "color": [
-        0.88,
-        0.12,
-        0.12
-      ],
+      "fontSize": 130,
+      "color": [0.90, 0.12, 0.12],
       "noStroke": true,
       "y": 1450,
       "shadow": true
@@ -449,37 +442,29 @@
     {
       "text": "WHO I AM",
       "start": 17.37,
-      "end": 19.42,
+      "end": 19.20,
       "font": "Impact",
       "fontSize": 200,
-      "color": [
-        0.84,
-        0.1,
-        0.1
-      ],
+      "color": [0.86, 0.10, 0.10],
       "noStroke": true,
       "behindSubject": true,
       "y": 540
     },
     {
       "text": "STILL",
-      "start": 19.45,
-      "end": 21.42,
+      "start": 19.25,
+      "end": 21.12,
       "font": "Impact",
       "fontSize": 250,
-      "color": [
-        0.84,
-        0.1,
-        0.1
-      ],
+      "color": [0.86, 0.10, 0.10],
       "noStroke": true,
       "behindSubject": true,
       "y": 480
     },
     {
       "text": "BECOMING",
-      "start": 19.7,
-      "end": 21.42,
+      "start": 19.35,
+      "end": 21.12,
       "font": "Impact",
       "fontSize": 46,
       "tracking": 140,
@@ -491,23 +476,19 @@
     },
     {
       "text": "RITURAJ",
-      "start": 21.85,
-      "end": 23.95,
+      "start": 21.62,
+      "end": 23.00,
       "font": "Impact",
       "fontSize": 205,
-      "color": [
-        0.86,
-        0.1,
-        0.1
-      ],
+      "color": [0.88, 0.10, 0.10],
       "noStroke": true,
       "behindSubject": true,
       "y": 640
     },
     {
       "text": "SHARMA",
-      "start": 22.1,
-      "end": 23.95,
+      "start": 21.80,
+      "end": 23.00,
       "font": "Georgia-Bold",
       "fontSize": 48,
       "tracking": 300,
@@ -517,8 +498,8 @@
     },
     {
       "text": "The",
-      "start": 24.15,
-      "end": 29.6,
+      "start": 24.05,
+      "end": 29.60,
       "font": "Georgia-Italic",
       "fontSize": 48,
       "noStroke": true,
@@ -528,15 +509,11 @@
     },
     {
       "text": "NEXT",
-      "start": 24.35,
-      "end": 29.6,
+      "start": 24.20,
+      "end": 29.60,
       "font": "Impact",
       "fontSize": 112,
-      "color": [
-        0.88,
-        0.12,
-        0.12
-      ],
+      "color": [0.90, 0.12, 0.12],
       "noStroke": true,
       "x": 565,
       "y": 825,
@@ -544,8 +521,8 @@
     },
     {
       "text": "CHAPTER",
-      "start": 24.65,
-      "end": 29.6,
+      "start": 24.45,
+      "end": 29.60,
       "font": "Georgia-Bold",
       "fontSize": 64,
       "tracking": 180,
@@ -556,8 +533,8 @@
     },
     {
       "text": "@byyrituraj",
-      "start": 25.4,
-      "end": 29.6,
+      "start": 25.00,
+      "end": 29.60,
       "font": "Arial-BoldMT",
       "fontSize": 38,
       "tracking": 140,
