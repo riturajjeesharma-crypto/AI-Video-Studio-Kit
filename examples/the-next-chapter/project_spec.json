@@ -1,0 +1,287 @@
+{
+  "projectName": "The_Next_Chapter",
+  "compName": "The_Next_Chapter_9x16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 30.0,
+  "outputAep": "E:/AI-Video-Production/Projects/The-Next-Chapter/ae/The_Next_Chapter.aep",
+  "cinematicGlow": true,
+  "handheldWiggle": true,
+  "beatPulses": [
+    12.19,
+    13.63,
+    15.02,
+    16.42,
+    17.37,
+    19.25,
+    21.15,
+    23.03,
+    24.0,
+    26.35,
+    28.24
+  ],
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 3.5,
+      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s1_rainy_window.jpg",
+      "camZStart": 0,
+      "camZEnd": -160
+    },
+    {
+      "start": 3.5,
+      "end": 7.45,
+      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s2_silhouette_window.jpg",
+      "camZStart": -180,
+      "camZEnd": 0,
+      "transition": "light_burn"
+    },
+    {
+      "start": 7.45,
+      "end": 8.41,
+      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s3_notebook_open.jpg",
+      "camZStart": 0,
+      "camZEnd": -90
+    },
+    {
+      "start": 8.41,
+      "end": 9.36,
+      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s3_pen_paper.jpg",
+      "camZStart": -90,
+      "camZEnd": 0
+    },
+    {
+      "start": 9.36,
+      "end": 10.31,
+      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s3_sketch_closeup.jpg",
+      "camZStart": 0,
+      "camZEnd": -100
+    },
+    {
+      "start": 10.31,
+      "end": 11.24,
+      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s3_laptop_workspace.jpg",
+      "camZStart": -80,
+      "camZEnd": 0
+    },
+    {
+      "start": 11.24,
+      "end": 12.19,
+      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s3_page_turn.jpg",
+      "camZStart": 0,
+      "camZEnd": -110
+    },
+    {
+      "start": 12.19,
+      "end": 13.63,
+      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s4_walk_rear.jpg",
+      "camZStart": 0,
+      "camZEnd": -120,
+      "transition": "whip_zoom"
+    },
+    {
+      "start": 13.63,
+      "end": 15.02,
+      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s4_walk_side.jpg",
+      "camZStart": -110,
+      "camZEnd": 0
+    },
+    {
+      "start": 15.02,
+      "end": 16.2,
+      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s4_walk_closeup.jpg",
+      "camZStart": 0,
+      "camZEnd": -140,
+      "transition": "whip_zoom"
+    },
+    {
+      "start": 16.2,
+      "end": 17.37,
+      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s4_walk_front34.jpg",
+      "camZStart": -100,
+      "camZEnd": -180
+    },
+    {
+      "start": 17.37,
+      "end": 19.25,
+      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s5_hero_bg.jpg",
+      "fgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s5_hero_cutout_shadow.png",
+      "bgBlur": 18,
+      "fgShadow": true,
+      "camZStart": 0,
+      "camZEnd": -100,
+      "transition": "light_burn"
+    },
+    {
+      "start": 19.25,
+      "end": 24.0,
+      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s5_hero_bg.jpg",
+      "fgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s5_hero_cutout.png",
+      "bgBlur": 12,
+      "fgShadow": true,
+      "camZStart": -100,
+      "camZEnd": -220,
+      "transition": "light_burn"
+    },
+    {
+      "start": 24.0,
+      "end": 30.0,
+      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s6_outro_bg.jpg",
+      "camZStart": 0,
+      "camZEnd": -140,
+      "transition": "light_burn"
+    }
+  ],
+  "overlays": [
+    {
+      "name": "Film_Grain_1080p",
+      "path": "E:/AI-Video-Production/overlays/film_grain_1080p.mp4",
+      "start": 0.0,
+      "end": 30.0,
+      "blend": "screen",
+      "opacity": 18
+    },
+    {
+      "name": "Dust_Bokeh_1080p",
+      "path": "E:/AI-Video-Production/overlays/dust_bokeh_1080p.mp4",
+      "start": 17.37,
+      "end": 30.0,
+      "blend": "screen",
+      "opacity": 28
+    }
+  ],
+  "shapes": [
+    {
+      "start": 24.3,
+      "end": 29.6,
+      "x": 540,
+      "y": 975,
+      "width": 440,
+      "height": 4,
+      "color": [
+        0.95,
+        0.76,
+        0.36
+      ]
+    }
+  ],
+  "audio": [
+    {
+      "name": "Veera_Veera_Main",
+      "path": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/veera_30s.wav",
+      "start": 0.0,
+      "volumeDb": 0
+    },
+    {
+      "name": "SFX_Whoosh_Journey",
+      "path": "E:/AI-Video-Production/sfx/whoosh.wav",
+      "start": 12.05,
+      "volumeDb": -14
+    },
+    {
+      "name": "SFX_Hit_Drop",
+      "path": "E:/AI-Video-Production/sfx/cinematic_hit.wav",
+      "start": 15.02,
+      "volumeDb": -12
+    },
+    {
+      "name": "SFX_Hit_Outro",
+      "path": "E:/AI-Video-Production/sfx/cinematic_hit.wav",
+      "start": 24.0,
+      "volumeDb": -11
+    }
+  ],
+  "captions": [
+    {
+      "text": "EVERY ENDING...",
+      "start": 1.0,
+      "end": 3.4,
+      "font": "Georgia",
+      "fontSize": 54,
+      "y": 960,
+      "shadow": true
+    },
+    {
+      "text": "...IS A NEW BEGINNING.",
+      "start": 4.2,
+      "end": 7.2,
+      "font": "Georgia",
+      "fontSize": 48,
+      "y": 1420,
+      "shadow": true
+    },
+    {
+      "text": "DREAMS.",
+      "start": 8.41,
+      "end": 9.3,
+      "font": "Georgia-Bold",
+      "fontSize": 72,
+      "y": 1400,
+      "shadow": true
+    },
+    {
+      "text": "IDEAS.",
+      "start": 9.36,
+      "end": 10.25,
+      "font": "Georgia-Bold",
+      "fontSize": 72,
+      "y": 1400,
+      "shadow": true
+    },
+    {
+      "text": "AMBITION.",
+      "start": 10.31,
+      "end": 12.1,
+      "font": "Georgia-Bold",
+      "fontSize": 72,
+      "y": 1400,
+      "shadow": true
+    },
+    {
+      "text": "STILL LEARNING.",
+      "start": 12.3,
+      "end": 14.85,
+      "font": "Arial-BoldMT",
+      "fontSize": 60,
+      "y": 1460,
+      "shadow": true
+    },
+    {
+      "text": "STILL GROWING.",
+      "start": 15.02,
+      "end": 17.25,
+      "font": "Arial-BoldMT",
+      "fontSize": 60,
+      "y": 1460,
+      "shadow": true
+    },
+    {
+      "text": "RITURAJ SHARMA",
+      "start": 20.2,
+      "end": 23.8,
+      "font": "Georgia",
+      "fontSize": 46,
+      "y": 1520,
+      "shadow": true
+    },
+    {
+      "text": "THE NEXT CHAPTER",
+      "start": 24.2,
+      "end": 29.6,
+      "font": "Georgia-Bold",
+      "fontSize": 62,
+      "y": 900,
+      "shadow": true
+    },
+    {
+      "text": "@byyrituraj",
+      "start": 25.4,
+      "end": 29.6,
+      "font": "Arial-BoldMT",
+      "fontSize": 40,
+      "y": 1045,
+      "shadow": true
+    }
+  ]
+}

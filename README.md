@@ -19,6 +19,16 @@ That's it. Everything installs to `E:\AI-Video-Production\` automatically.
 
 ---
 
+## 🎥 Showcase Example: *The Next Chapter* (`@byyrituraj`)
+
+Built 100% with **AI-Video-Studio-Kit + AE-Bridge v2** (`1080×1920`, `30 FPS`, `librosa` beat-synced, 2.5D `rembg` Z-depth, whip-zooms, light-burns, kinetic typography):
+
+[![The Next Chapter Showcase](examples/the-next-chapter/preview_grid.jpg)](examples/the-next-chapter/README.md)
+
+👉 **[Full Breakdown & `project_spec.json` → `examples/the-next-chapter/`](examples/the-next-chapter/README.md)**
+
+---
+
 ## 🚀 Feature Matrix
 
 | Feature | This Kit | HyperFrames | Remotion | MoneyPrinterTurbo | ShortGPT | After Effects |
