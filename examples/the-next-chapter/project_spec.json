@@ -1,11 +1,11 @@
 {
-  "projectName": "The_Next_Chapter_v2",
-  "compName": "The_Next_Chapter_v2_9x16",
+  "projectName": "The_Next_Chapter_v3",
+  "compName": "The_Next_Chapter_v3_9x16",
   "width": 1080,
   "height": 1920,
   "fps": 30,
   "duration": 30.0,
-  "outputAep": "E:/AI-Video-Production/Projects/The-Next-Chapter/ae/The_Next_Chapter_v2.aep",
+  "outputAep": "E:/AI-Video-Production/Projects/The-Next-Chapter/ae/The_Next_Chapter_v3.aep",
   "cinematicGlow": true,
   "glowThreshold": 88,
   "glowRadius": 36,
@@ -38,7 +38,9 @@
     {
       "start": 3.50,
       "end": 7.45,
-      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s2_silhouette_window.jpg",
+      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s2_real_bg.jpg",
+      "fgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s2_real_silhouette_fg.png",
+      "bgBlur": 8,
       "camZStart": -180,
       "camZEnd": 0,
       "transition": "light_burn"
@@ -89,17 +91,14 @@
     {
       "start": 13.63,
       "end": 15.02,
-      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s4_side_bg.jpg",
-      "fgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s4_side_cutout.png",
-      "bgBlur": 18,
-      "fgShadow": true,
+      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s4_real_watch.jpg",
       "camZStart": -110,
       "camZEnd": 0
     },
     {
       "start": 15.02,
       "end": 16.20,
-      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s4_walk_closeup.jpg",
+      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s4_real_stride.jpg",
       "camZStart": 0,
       "camZEnd": -140,
       "transition": "whip_zoom"
@@ -107,10 +106,7 @@
     {
       "start": 16.20,
       "end": 17.37,
-      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s4_front34_bg.jpg",
-      "fgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s4_front34_cutout.png",
-      "bgBlur": 16,
-      "fgShadow": true,
+      "bgPath": "E:/AI-Video-Production/Projects/The-Next-Chapter/assets/s4_real_face_moody.jpg",
       "camZStart": -100,
       "camZEnd": -190
     },
