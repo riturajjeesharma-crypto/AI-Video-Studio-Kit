@@ -94,6 +94,7 @@ function buildProjectFromSpec(specPath) {
 
     var lightBurnTimes = [];
     var whipZoomTimes = [];
+    var sceneFgLayers = [];
 
     // 2. Build Scenes (2.5D Depth, Rack-Focus Blur, Transitions, .ffx Presets)
     if (spec.scenes && spec.scenes.length > 0) {
@@ -141,10 +142,12 @@ function buildProjectFromSpec(specPath) {
             }
 
             // Foreground Cutout Layer at Z = 0
+            var fgLayerRef = null;
             if (sc.fgPath) {
                 var fgItem = importMedia(sc.fgPath, assetFolder);
                 if (fgItem) {
                     var fgLayer = comp.layers.add(fgItem);
+                    fgLayerRef = fgLayer;
                     fgLayer.name = "Scene_" + (i + 1) + "_Cutout_FG";
                     fgLayer.threeDLayer = true;
                     fgLayer.motionBlur = true;
@@ -183,6 +186,7 @@ function buildProjectFromSpec(specPath) {
             var enSafe = (i < spec.scenes.length - 1) ? Math.max(st + 0.05, en - (1.0 / fps)) : en;
             camPos.setValueAtTime(st, [compW / 2, compH / 2, zStart]);
             camPos.setValueAtTime(enSafe, [compW / 2, compH / 2, zEnd]);
+            sceneFgLayers.push({ start: st, end: en, fg: fgLayerRef });
         }
         applyEasyEase(camNull.property("Transform").property("Position"), 35);
     }
@@ -252,9 +256,9 @@ function buildProjectFromSpec(specPath) {
             var glFx = addSafeEffect(fxAdj, "ADBE Glo2");
             if (glFx) {
                 try {
-                    glFx.property("Glow Threshold").setValue(78);
-                    glFx.property("Glow Radius").setValue(45);
-                    glFx.property("Glow Intensity").setValue(0.45);
+                    glFx.property("Glow Threshold").setValue(spec.glowThreshold !== undefined ? spec.glowThreshold : 85);
+                    glFx.property("Glow Radius").setValue(spec.glowRadius !== undefined ? spec.glowRadius : 40);
+                    glFx.property("Glow Intensity").setValue(spec.glowIntensity !== undefined ? spec.glowIntensity : 0.28);
                 } catch (e) {}
             }
         }
@@ -331,7 +335,7 @@ function buildProjectFromSpec(specPath) {
         }
     }
 
-    // 8. Kinetic Mixed-Font Text Layers + Drop Shadow
+    // 8. Kinetic Mixed-Font Text Layers + Drop Shadow + Behind-Subject 2.5D Layering
     if (spec.captions && spec.captions.length > 0) {
         for (var c = 0; c < spec.captions.length; c++) {
             var cap = spec.captions[c];
@@ -345,43 +349,77 @@ function buildProjectFromSpec(specPath) {
             var txtDoc = txtProp.value;
             txtDoc.font = cap.font || "Arial-BoldMT";
             txtDoc.fontSize = cap.fontSize || 72;
+            if (cap.tracking !== undefined) {
+                try { txtDoc.tracking = cap.tracking; } catch (e) {}
+            }
             if (cap.hollow) {
                 txtDoc.applyFill = false;
                 txtDoc.applyStroke = true;
                 txtDoc.strokeColor = cap.color || [1, 0.96, 0.90];
-                txtDoc.strokeWidth = 4;
+                txtDoc.strokeWidth = cap.strokeWidth || 4;
             } else {
                 txtDoc.applyFill = true;
                 txtDoc.fillColor = cap.color || [1, 0.96, 0.90];
-                txtDoc.applyStroke = true;
-                txtDoc.strokeColor = [0.05, 0.02, 0.01];
-                txtDoc.strokeWidth = 3;
+                if (cap.noStroke) {
+                    txtDoc.applyStroke = false;
+                } else {
+                    txtDoc.applyStroke = true;
+                    txtDoc.strokeColor = [0.05, 0.02, 0.01];
+                    txtDoc.strokeWidth = cap.strokeWidth || 3;
+                }
             }
             txtDoc.justification = ParagraphJustification.CENTER_JUSTIFY;
             txtProp.setValue(txtDoc);
 
+            var posX = cap.x !== undefined ? cap.x : (compW / 2);
             var posY = cap.y !== undefined ? cap.y : (compH * 0.80);
-            txtLayer.property("Transform").property("Position").setValue([compW / 2, posY]);
+
+            if (cap.behindSubject) {
+                txtLayer.threeDLayer = true;
+                txtLayer.property("Transform").property("Position").setValue([posX, posY, cap.z !== undefined ? cap.z : 140]);
+                for (var si = 0; si < sceneFgLayers.length; si++) {
+                    if (sceneFgLayers[si].fg && cap.start >= sceneFgLayers[si].start - 0.1 && cap.start < sceneFgLayers[si].end) {
+                        try { txtLayer.moveAfter(sceneFgLayers[si].fg); } catch (e) {}
+                        break;
+                    }
+                }
+            } else {
+                txtLayer.property("Transform").property("Position").setValue([posX, posY]);
+            }
+
+            if (cap.rotation !== undefined) {
+                try { txtLayer.property("Transform").property("Rotation").setValue(cap.rotation); } catch (e) {}
+            }
 
             var scProp = txtLayer.property("Transform").property("Scale");
-            scProp.setValueAtTime(cap.start, [75, 75]);
-            scProp.setValueAtTime(Math.min(cap.start + 0.12, cap.end), [106, 106]);
-            scProp.setValueAtTime(Math.min(cap.start + 0.24, cap.end), [100, 100]);
+            var sBase = cap.behindSubject ? 114 : 100;
+            var sStart = Math.round(sBase * 0.78);
+            var sPeak = Math.round(sBase * 1.06);
+            if (cap.behindSubject) {
+                scProp.setValueAtTime(cap.start, [sStart, sStart, sStart]);
+                scProp.setValueAtTime(Math.min(cap.start + 0.14, cap.end), [sPeak, sPeak, sPeak]);
+                scProp.setValueAtTime(Math.min(cap.start + 0.28, cap.end), [sBase, sBase, sBase]);
+            } else {
+                scProp.setValueAtTime(cap.start, [75, 75]);
+                scProp.setValueAtTime(Math.min(cap.start + 0.12, cap.end), [106, 106]);
+                scProp.setValueAtTime(Math.min(cap.start + 0.24, cap.end), [100, 100]);
+            }
             applyEasyEase(scProp, 40);
 
+            var maxOp = cap.opacity !== undefined ? cap.opacity : 100;
             var tOp = txtLayer.property("Transform").property("Opacity");
             tOp.setValueAtTime(cap.start, 0);
-            tOp.setValueAtTime(Math.min(cap.start + 0.08, cap.end), 100);
-            tOp.setValueAtTime(Math.max(cap.end - 0.14, cap.start), 100);
+            tOp.setValueAtTime(Math.min(cap.start + 0.08, cap.end), maxOp);
+            tOp.setValueAtTime(Math.max(cap.end - 0.14, cap.start), maxOp);
             tOp.setValueAtTime(cap.end, 0);
 
             if (cap.shadow) {
                 var tds = addSafeEffect(txtLayer, "ADBE Drop Shadow");
                 if (tds) {
                     try {
-                        tds.property("Opacity").setValue(160);
-                        tds.property("Distance").setValue(10);
-                        tds.property("Softness").setValue(24);
+                        tds.property("Opacity").setValue(175);
+                        tds.property("Distance").setValue(12);
+                        tds.property("Softness").setValue(26);
                     } catch (e) {}
                 }
             }
